@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lakshay Coaching Centre — Patna, Bihar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root {
+    --navy: #0A1F44;
+    --navy-light: #0f2d66;
+    --gold: #FFD700;
+    --gold-dark: #e6c200;
+    --white: #ffffff;
+    --off-white: #f8f9fd;
+    --gray: #6b7280;
+    --light-gray: #e5e7eb;
+    --success: #10b981;
+    --red: #ef4444;
+    --shadow: 0 10px 40px rgba(10,31,68,0.12);
+    --shadow-lg: 0 20px 60px rgba(10,31,68,0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--off-white); }
+  ::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 10px; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10,31,68,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid rgba(255,215,0,0.2);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .logo-text .main { font-size: 16px; font-weight: 700; color: var(--white); }
+  .logo-text .sub { font-size: 10px; font-weight: 400; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 8px;
+    transition: var(--transition);
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    background: rgba(255,215,0,0.15);
+    color: var(--gold);
+  }
+
+  .admission-badge {
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    animation: blink 1.5s infinite;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+    background: none; border: none;
+  }
+
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: var(--transition);
+    display: block;
+  }
+
+  /* Mobile Nav */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: var(--navy);
+    padding: 20px 5%;
+    border-bottom: 2px solid rgba(255,215,0,0.2);
+    z-index: 999;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: var(--transition);
+  }
+  .mobile-nav a:hover { background: rgba(255,215,0,0.15); color: var(--gold); }
+
+  /* ===== MARQUEE ===== */
+  .marquee-wrapper {
+    background: linear-gradient(90deg, var(--gold) 0%, #ffe74c 50%, var(--gold) 100%);
+    padding: 10px 0;
+    overflow: hidden;
+    margin-top: 70px;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+  }
+
+  .marquee-track span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    padding: 0 40px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: calc(100vh - 100px);
+    background: linear-gradient(135deg, var(--navy) 0%, #0f2d66 40%, #1a3a7a 70%, #0e2755 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 5% 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,215,0,0.06) 0%, transparent 70%);
+    bottom: -200px; left: -100px;
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,215,0,0.15);
+    border: 1px solid rgba(255,215,0,0.4);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5.5vw, 68px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.9s ease 0.1s both;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    font-size: clamp(14px, 2vw, 18px);
+    color: rgba(255,255,255,0.75);
+    max-width: 600px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+    animation: fadeInUp 0.9s ease 0.2s both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 0.9s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 6px 24px rgba(255,215,0,0.35);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(255,215,0,0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  /* Stats Bar */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 60px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 0;
+    overflow: hidden;
+    width: 100%;
+    max-width: 800px;
+    animation: fadeInUp 0.9s ease 0.4s both;
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: 150px;
+    padding: 28px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    display: block;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 6px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== SECTIONS COMMON ===== */
+  section { padding: 90px 5%; }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(10,31,68,0.08);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(10,31,68,0.12);
+  }
+
+  .section-tag.light {
+    background: rgba(255,215,0,0.15);
+    color: var(--gold);
+    border-color: rgba(255,215,0,0.3);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .section-title.white { color: var(--white); }
+  .section-title span { color: var(--gold); }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--gray);
+    max-width: 580px;
+    line-height: 1.7;
+  }
+
+  .section-sub.light { color: rgba(255,255,255,0.7); }
+
+  .section-header { margin-bottom: 56px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-sub { margin: 0 auto; }
+
+  .divider {
+    width: 56px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border-radius: 4px;
+    margin: 16px 0;
+  }
+
+  .divider.center { margin: 16px auto; }
+
+  /* ===== COURSES ===== */
+  #courses { background: var(--off-white); }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .course-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid var(--light-gray);
+  }
+
+  .course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .course-header {
+    padding: 32px 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .science-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a7a 100%);
+  }
+
+  .commerce-header {
+    background: linear-gradient(135deg, #1a4a2e 0%, #2d7a4a 100%);
+  }
+
+  .course-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .course-header h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .course-header p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+
+  .course-body { padding: 28px; }
+
+  .course-subjects {
+    list-style: none;
+    margin-bottom: 22px;
+  }
+
+  .course-subjects li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #374151;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--light-gray);
+    font-weight: 500;
+  }
+
+  .course-subjects li:last-child { border-bottom: none; }
+
+  .course-subjects li i {
+    color: var(--success);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .batch-info {
+    background: var(--off-white);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+  }
+
+  .batch-info p {
+    font-size: 13px;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .batch-info p:last-child { margin-bottom: 0; }
+  .batch-info i { color: var(--navy); width: 14px; }
+
+  .btn-enquire {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-enquire:hover {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--navy);
+    transform: translateY(-2px);
+  }
+
+  /* ===== WHY CHOOSE US ===== */
+  #why {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f2d66 100%);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    transition: var(--transition);
+  }
+
+  .feature-card:hover {
+    background: rgba(255,215,0,0.1);
+    border-color: rgba(255,215,0,0.4);
+    transform: translateY(-6px);
+  }
+
+  .feature-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.08) 100%);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 26px;
+    border: 1px solid rgba(255,215,0,0.25);
+  }
+
+  .feature-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .feature-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* ===== FACULTY ===== */
+  #faculty { background: var(--white); }
+
+  .faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .faculty-card {
+    background: var(--off-white);
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid var(--light-gray);
+  }
+
+  .faculty-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    background: var(--white);
+  }
+
+  .faculty-avatar {
+    width: 90px; height: 90px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 36px;
+    border: 3px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(10,31,68,0.2);
+  }
+
+  .faculty-card h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+
+  .faculty-subject {
+    display: inline-block;
+    background: rgba(10,31,68,0.08);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .faculty-qual { font-size: 13px; color: var(--gray); }
+  .faculty-exp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  /* ===== RESULTS ===== */
+  #results { background: var(--off-white); }
+
+  .toppers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .topper-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topper-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dark) 100%);
+  }
+
+  .topper-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+  .topper-rank {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 auto 16px;
+  }
+
+  .topper-avatar {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a7a 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 30px;
+    border: 3px solid var(--gold);
+  }
+
+  .topper-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .topper-score span { font-size: 20px; font-weight: 600; }
+
+  .topper-name { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+
+  .topper-stream {
+    display: inline-block;
+    background: rgba(10,31,68,0.08);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .stars { color: var(--gold); font-size: 14px; }
+
+  /* ===== ADMISSION FORM ===== */
+  #admission {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f2d66 100%);
+  }
+
+  .admission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .admission-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .info-point-icon {
+    width: 42px; height: 42px;
+    background: rgba(255,215,0,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    color: var(--gold);
+    border: 1px solid rgba(255,215,0,0.25);
+  }
+
+  .info-point-text h5 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .info-point-text p { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px 36px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+  }
+
+  .form-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 28px;
+    line-height: 1.4;
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 16px;
+  }
+
+  .form-card h3 span { color: var(--gold-dark); }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 7px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--light-gray);
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: var(--navy);
+    background: var(--off-white);
+    transition: var(--transition);
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--navy);
+    background: var(--white);
+  }
+
+  .form-group textarea { height: 80px; resize: none; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-submit:hover {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--navy);
+    transform: translateY(-2px);
+  }
+
+  .success-msg {
+    display: none;
+    background: rgba(16,185,129,0.1);
+    border: 2px solid var(--success);
+    color: var(--success);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 14px;
+  }
+
+  .whatsapp-alt {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  .whatsapp-alt a {
+    color: #25D366;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== GALLERY ===== */
+  #gallery { background: var(--white); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .gallery-item {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .gallery-item:hover { transform: scale(1.03); box-shadow: var(--shadow-lg); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-box {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .gallery-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    margin-top: 10px;
+  }
+
+  .g1 { background: linear-gradient(135deg, #0A1F44 0%, #1a3a7a 100%); }
+  .g2 { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+  .g3 { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
+  .g4 { background: linear-gradient(135deg, #059669 0%, #065f46 100%); }
+  .g5 { background: linear-gradient(135deg, #d97706 0%, #92400e 100%); }
+  .g6 { background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,215,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .gallery-overlay i { font-size: 32px; color: white; }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials { background: var(--off-white); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 26px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
+    transition: var(--transition);
+    position: relative;
+  }
+
+  .testimonial-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+  .quote-icon {
+    font-size: 48px;
+    color: var(--gold);
+    opacity: 0.25;
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+
+  .testimonial-text {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.75;
+    margin-bottom: 22px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .author-info h5 { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .author-info p { font-size: 12px; color: var(--gray); }
+  .author-info .stars { font-size: 12px; }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f2d66 100%);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .contact-icon {
+    width: 50px; height: 50px;
+    background: rgba(255,215,0,0.15);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .contact-info-item h5 { font-size: 13px; font-weight: 600; color: var(--gold); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-info-item p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+
+  .contact-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    border: 2px solid;
+  }
+
+  .contact-btn.call { border-color: var(--gold); color: var(--gold); }
+  .contact-btn.call:hover { background: var(--gold); color: var(--navy); }
+  .contact-btn.whatsapp { border-color: #25D366; color: #25D366; }
+  .contact-btn.whatsapp:hover { background: #25D366; color: white; }
+  .contact-btn.visit { border-color: rgba(255,255,255,0.4); color: white; }
+  .contact-btn.visit:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  .map-box {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.1);
+  }
+
+  .map-placeholder {
+    background: rgba(255,255,255,0.05);
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .map-placeholder i { font-size: 48px; color: var(--gold); opacity: 0.6; }
+  .map-placeholder p { color: rgba(255,255,255,0.6); font-size: 14px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060f22;
+    padding: 50px 5% 24px;
+    border-top: 1px solid rgba(255,215,0,0.15);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 28px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 14px;
+    line-height: 1.7;
+    max-width: 300px;
+  }
+
+  .footer-links h5,
+  .footer-social h5 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .footer-links ul { list-style: none; }
+  .footer-links ul li { margin-bottom: 10px; }
+  .footer-links ul a {
+    text-decoration: none;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-links ul a:hover { color: var(--gold); padding-left: 4px; }
+
+  .social-icons { display: flex; gap: 12px; }
+
+  .social-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 16px;
+    transition: var(--transition);
+  }
+
+  .social-icon:hover { border-color: var(--gold); color: var(--gold); background: rgba(255,215,0,0.1); }
+
+  .footer-bottom {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.6;
+  }
+
+  .footer-bottom span { color: var(--gold); font-weight: 600; }
+
+  /* ===== WHATSAPP FLOATING ===== */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    z-index: 9999;
+    transition: var(--transition);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .whatsapp-float:hover { transform: scale(1.15); box-shadow: 0 10px 32px rgba(37,211,102,0.7); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .nav-links, .admission-badge { display: none; }
+    .hamburger { display: flex; }
+
+    .courses-grid,
+    .features-grid,
+    .faculty-grid,
+    .toppers-grid,
+    .admission-grid,
+    .gallery-grid,
+    .testimonials-grid,
+    .contact-grid,
+    .footer-top { grid-template-columns: 1fr; gap: 20px; }
+
+    .courses-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .toppers-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    .stats-bar { flex-direction: row; }
+    .stat-item { min-width: 80px; padding: 20px 10px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .stat-item:last-child { border-bottom: none; }
+
+    section { padding: 60px 5%; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-card { padding: 28px 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .faculty-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .contact-btns { justify-content: center; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="logo-icon">L</div>
+    <div class="logo-text">
+      <span class="main">Lakshay Coaching</span>
+      <span class="sub">Science &amp; Commerce</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#faculty">Faculty</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><span class="admission-badge">🔴 Admission Open</span></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMenu()">🏠 Home</a>
+  <a href="#courses" onclick="closeMenu()">📚 Courses</a>
+  <a href="#faculty" onclick="closeMenu()">👨‍🏫 Faculty</a>
+  <a href="#results" onclick="closeMenu()">🏆 Results</a>
+  <a href="#gallery" onclick="closeMenu()">🖼️ Gallery</a>
+  <a href="#contact" onclick="closeMenu()">📍 Contact</a>
+  <a href="#admission" onclick="closeMenu()" style="color:var(--gold);font-weight:700;">✅ Free Demo Class Book Karo</a>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrapper">
+  <div class="marquee-track">
+    <span>🎉 Admission Open 2025-26 | Limited Seats Available | Call Now: +91-8797407497 | Free Demo Class Available | Science &amp; Commerce Batches Starting Soon</span>
+    <span>🎉 Admission Open 2025-26 | Limited Seats Available | Call Now: +91-8797407497 | Free Demo Class Available | Science &amp; Commerce Batches Starting Soon</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-badge"><i class="fas fa-star"></i> Bihar Ka #1 Trusted Coaching Centre</div>
+  <h1>Bihar Ka Sabse Trusted<br/><span>Coaching Centre</span></h1>
+  <p>12th Science &amp; Commerce | Expert Faculty | Proven Results<br/>JEE · NEET · CUET Foundation bhi available hai</p>
+  <div class="hero-btns">
+    <a href="#admission" class="btn-primary">📝 Free Demo Class Book Karo</a>
+    <a href="#courses" class="btn-secondary">📚 Courses Dekhein</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number">500+</span>
+      <span class="stat-label">Students</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">10+</span>
+      <span class="stat-label">Expert Teachers</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">95%</span>
+      <span class="stat-label">Pass Rate</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">8+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-header center fade-in">
+    <span class="section-tag">Our Programs</span>
+    <h2 class="section-title">Choose Your <span>Stream</span></h2>
+    <div class="divider center"></div>
+    <p class="section-sub">Expert-led batches for 12th Science aur Commerce — small batch size, personal attention guaranteed.</p>
+  </div>
+  <div class="courses-grid">
+    <!-- Science -->
+    <div class="course-card fade-in">
+      <div class="course-header science-header">
+        <div class="course-icon">🔬</div>
+        <h3>Science Stream</h3>
+        <p>12th BSEB / CBSE + JEE / NEET Foundation</p>
+      </div>
+      <div class="course-body">
+        <ul class="course-subjects">
+          <li><i class="fas fa-check-circle"></i> Physics</li>
+          <li><i class="fas fa-check-circle"></i> Chemistry</li>
+          <li><i class="fas fa-check-circle"></i> Biology (PCB)</li>
+          <li><i class="fas fa-check-circle"></i> Mathematics (PCM)</li>
+          <li><i class="fas fa-check-circle"></i> JEE / NEET Foundation Available</li>
+        </ul>
+        <div class="batch-info">
+          <p><i class="fas fa-sun"></i> <strong>Morning Batch:</strong> 6:00 AM – 8:00 AM</p>
+          <p><i class="fas fa-moon"></i> <strong>Evening Batch:</strong> 5:00 PM – 7:00 PM</p>
+        </div>
+        <a href="#admission" class="btn-enquire">Enquire Now &rarr;</a>
+      </div>
+    </div>
+    <!-- Commerce -->
+    <div class="course-card fade-in">
+      <div class="course-header commerce-header">
+        <div class="course-icon">📊</div>
+        <h3>Commerce Stream</h3>
+        <p>12th BSEB / CBSE + CA Foundation / CUET Prep</p>
+      </div>
+      <div class="course-body">
+        <ul class="course-subjects">
+          <li><i class="fas fa-check-circle"></i> Accountancy</li>
+          <li><i class="fas fa-check-circle"></i> Business Studies</li>
+          <li><i class="fas fa-check-circle"></i> Economics</li>
+          <li><i class="fas fa-check-circle"></i> Mathematics (Commerce)</li>
+          <li><i class="fas fa-check-circle"></i> CA Foundation / CUET Prep</li>
+        </ul>
+        <div class="batch-info">
+          <p><i class="fas fa-sun"></i> <strong>Morning Batch:</strong> 8:00 AM – 10:00 AM</p>
+          <p><i class="fas fa-moon"></i> <strong>Evening Batch:</strong> 7:00 PM – 9:00 PM</p>
+        </div>
+        <a href="#admission" class="btn-enquire">Enquire Now &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="section-header center fade-in">
+    <span class="section-tag light">Why Us</span>
+    <h2 class="section-title white">Hum Kyon Hain <span>Best?</span></h2>
+    <div class="divider center"></div>
+    <p class="section-sub light">Sirf padhai nahi — result-oriented approach jo aapke bachche ko aage le jaaye.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon">👨‍🏫</div>
+      <h4>Expert &amp; Experienced Faculty</h4>
+      <p>Sabhi teachers highly qualified hain aur unka proven track record hai</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">👥</div>
+      <h4>Small Batch Size</h4>
+      <p>Har student ko personal attention milti hai — bade batches mein kho nahi jaoge</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">📝</div>
+      <h4>Regular Tests &amp; Assessments</h4>
+      <p>Weekly tests aur mock exams se students ki progress track hoti hai</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">📚</div>
+      <h4>Study Material Provided</h4>
+      <p>Comprehensive notes aur practice sets bilkul free milte hain</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">🙋</div>
+      <h4>Daily Doubt Clearing Sessions</h4>
+      <p>Koi bhi doubt kabhi bhi — dedicated doubt sessions roz hote hain</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">💰</div>
+      <h4>Affordable Fees</h4>
+      <p>Quality education sabke budget mein — EMI option bhi available hai</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty">
+  <div class="section-header center fade-in">
+    <span class="section-tag">Our Team</span>
+    <h2 class="section-title">Meet Our <span>Expert Faculty</span></h2>
+    <div class="divider center"></div>
+    <p class="section-sub">Experienced aur dedicated teachers jo aapke success ke liye committed hain.</p>
+  </div>
+  <div class="faculty-grid">
+    <div class="faculty-card fade-in">
+      <div class="faculty-avatar">👨‍🔬</div>
+      <h4>Amit Sir</h4>
+      <span class="faculty-subject">Physics</span>
+      <p class="faculty-qual">M.Sc Physics, Patna University</p>
+      <div class="faculty-exp"><i class="fas fa-star"></i> 8 Years Experience</div>
+    </div>
+    <div class="faculty-card fade-in">
+      <div class="faculty-avatar">👩‍🔬</div>
+      <h4>Priya Ma'am</h4>
+      <span class="faculty-subject">Chemistry</span>
+      <p class="faculty-qual">M.Sc Chemistry, BHU</p>
+      <div class="faculty-exp"><i class="fas fa-star"></i> 6 Years Experience</div>
+    </div>
+    <div class="faculty-card fade-in">
+      <div class="faculty-avatar">👨‍💻</div>
+      <h4>Rahul Sir</h4>
+      <span class="faculty-subject">Mathematics</span>
+      <p class="faculty-qual">B.Tech, NIT Patna</p>
+      <div class="faculty-exp"><i class="fas fa-star"></i> 5 Years Experience</div>
+    </div>
+    <div class="faculty-card fade-in">
+      <div class="faculty-avatar">👩‍💼</div>
+      <h4>Sneha Ma'am</h4>
+      <span class="faculty-subject">Accountancy</span>
+      <p class="faculty-qual">M.Com, Magadh University</p>
+      <div class="faculty-exp"><i class="fas fa-star"></i> 7 Years Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-header center fade-in">
+    <span class="section-tag">Hall of Fame</span>
+    <h2 class="section-title">Our Pride — <span>Top Scorers 2024</span></h2>
+    <div class="divider center"></div>
+    <p class="section-sub">Unke sapne, hamare guidance — aur results speak for themselves!</p>
+  </div>
+  <div class="toppers-grid">
+    <div class="topper-card fade-in">
+      <div class="topper-rank">🥇</div>
+      <div class="topper-avatar">👦</div>
+      <div class="topper-score">94<span>%</span></div>
+      <div class="topper-name">Rohit Kumar</div>
+      <span class="topper-stream">Science Stream</span><br/>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="topper-card fade-in">
+      <div class="topper-rank">🥈</div>
+      <div class="topper-avatar">👧</div>
+      <div class="topper-score">91<span>%</span></div>
+      <div class="topper-name">Priya Sharma</div>
+      <span class="topper-stream">Commerce Stream</span><br/>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="topper-card fade-in">
+      <div class="topper-rank">🥉</div>
+      <div class="topper-avatar">👦</div>
+      <div class="topper-score">89<span>%</span></div>
+      <div class="topper-name">Ankit Raj</div>
+      <span class="topper-stream">Science Stream</span><br/>
+      <div class="stars">★★★★★</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION FORM -->
+<section id="admission">
+  <div class="admission-grid">
+    <div class="admission-info fade-in">
+      <span class="section-tag light">Free Demo</span>
+      <h2 class="section-title white">Aaj Hi <span>Join Karo!</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub light" style="margin-bottom:36px;">Pehli class bilkul free — phir decide karo. Koi pressure nahi, koi commitment nahi.</p>
+
+      <div class="info-point">
+        <div class="info-point-icon"><i class="fas fa-check"></i></div>
+        <div class="info-point-text">
+          <h5>100% Free Demo Class</h5>
+          <p>Koi fees nahi, koi commitment nahi — try karo aur phir decide karo</p>
+        </div>
+      </div>
+      <div class="info-point">
+        <div class="info-point-icon"><i class="fas fa-bolt"></i></div>
+        <div class="info-point-text">
+          <h5>Same Day Confirmation</h5>
+          <p>Form bharo, 2 ghante mein call aayega hamare team ki taraf se</p>
+        </div>
+      </div>
+      <div class="info-point">
+        <div class="info-point-icon"><i class="fas fa-users"></i></div>
+        <div class="info-point-text">
+          <h5>Limited Seats Available</h5>
+          <p>Batch mein sirf 25 seats hain — der mat karo!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card fade-in">
+      <h3>Free Demo Class <span>Book Karo — Abhi!</span></h3>
+      <form id="inquiryForm" onsubmit="handleSubmit(event)">
+        <input type="hidden" name="_subject" value="🎓 New Demo Inquiry — Lakshay Coaching"/>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="Student Name" placeholder="Apna poora naam likhein" id="fname" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" name="Phone Number" placeholder="+91 XXXXXXXXXX" id="fphone" required/>
+          </div>
+          <div class="form-group">
+            <label>Class *</label>
+            <select name="Class" id="fclass" required>
+              <option value="">Select Class</option>
+              <option>11th</option>
+              <option>12th</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Stream *</label>
+          <select name="Stream" id="fstream" required>
+            <option value="">Select Stream</option>
+            <option>Science (PCM)</option>
+            <option>Science (PCB)</option>
+            <option>Commerce</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea name="Message" placeholder="Koi sawaal hai toh yahan likhein..." id="fmsg"></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">📝 Book Free Demo Class</button>
+        <div class="success-msg" id="successMsg">✅ Inquiry mil gayi! Hum jald hi aapse contact karenge 🙏</div>
+        <div id="errorMsg" style="display:none;background:rgba(239,68,68,0.1);border:2px solid #ef4444;color:#ef4444;padding:14px;border-radius:12px;text-align:center;font-size:13px;margin-top:10px;">❌ Kuch error aa gaya. Please seedha WhatsApp karo.</div>
+      </form>
+      <div class="whatsapp-alt" style="margin-top:18px;">
+        Ya seedha WhatsApp karo —
+        <a href="https://wa.me/918797407497" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header center fade-in">
+    <span class="section-tag">Gallery</span>
+    <h2 class="section-title">Life at <span>Lakshay Coaching</span></h2>
+    <div class="divider center"></div>
+    <p class="section-sub">Classroom se lekar prize distribution tak — har pal memorable hai yahan!</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item fade-in">
+      <div class="gallery-box g1">
+        <i class="fas fa-chalkboard-teacher" style="font-size:42px;color:rgba(255,215,0,0.7)"></i>
+        <span class="gallery-label">Classroom</span>
+      </div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="gallery-box g2">
+        <i class="fas fa-trophy" style="font-size:42px;color:rgba(255,215,0,0.7)"></i>
+        <span class="gallery-label">Prize Distribution</span>
+      </div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="gallery-box g3">
+        <i class="fas fa-music" style="font-size:42px;color:rgba(255,215,0,0.7)"></i>
+        <span class="gallery-label">Annual Function</span>
+      </div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="gallery-box g4">
+        <i class="fas fa-book-open" style="font-size:42px;color:rgba(255,215,0,0.7)"></i>
+        <span class="gallery-label">Study Session</span>
+      </div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="gallery-box g5">
+        <i class="fas fa-flask" style="font-size:42px;color:rgba(255,215,0,0.7)"></i>
+        <span class="gallery-label">Lab Session</span>
+      </div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="gallery-box g6">
+        <i class="fas fa-futbol" style="font-size:42px;color:rgba(255,215,0,0.7)"></i>
+        <span class="gallery-label">Sports Day</span>
+      </div>
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header center fade-in">
+    <span class="section-tag">Reviews</span>
+    <h2 class="section-title">Students Ki <span>Zubaan Se</span></h2>
+    <div class="divider center"></div>
+    <p class="section-sub">Hamare students kya kehte hain — unhi ke words mein suno.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-in">
+      <div class="quote-icon">"</div>
+      <p class="testimonial-text">Lakshay Coaching ne meri life change kar di. Physics mein main bilkul weak tha, Amit Sir ki wajah se ab 90+ aata hai. Teachers yahan genuinely care karte hain — sirf paisa nahi lete!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👦</div>
+        <div class="author-info">
+          <h5>Rahul Verma</h5>
+          <p>Science Stream, 2024</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="quote-icon">"</div>
+      <p class="testimonial-text">Accountancy bahut tough lagti thi mujhe. Sneha Ma'am ke notes aur teaching style ne itna easy bana diya. Mere 91% aaye aur ab CA Foundation ki taiyari bhi yahan se hi kar rahi hoon.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👧</div>
+        <div class="author-info">
+          <h5>Neha Kumari</h5>
+          <p>Commerce Stream, 2024</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="quote-icon">"</div>
+      <p class="testimonial-text">Best coaching in Patna, main confidently bol sakta hoon. Doubt sessions daily hote hain aur koi bhi sawaal chota nahi lagta unhe. Fee bhi reasonable hai — value for money 100%!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👦</div>
+        <div class="author-info">
+          <h5>Arjun Singh</h5>
+          <p>Science Stream, 2023</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header center fade-in">
+    <span class="section-tag light">Reach Us</span>
+    <h2 class="section-title white">Hum Se <span>Milein</span></h2>
+    <div class="divider center"></div>
+    <p class="section-sub light">Koi bhi sawaal ho — call karo, WhatsApp karo, ya seedha aa jao!</p>
+  </div>
+  <div class="contact-grid">
+    <div class="fade-in">
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <h5>Address</h5>
+          <p>Lakshay Coaching Centre<br/>Near [Landmark], Patna, Bihar — 800001</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div>
+          <h5>Phone</h5>
+          <p>+91-8797407497<br/>+91-8797407497</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+        <div>
+          <h5>WhatsApp</h5>
+          <p>+91-8797407497<br/>Quick replies in 30 mins</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div>
+          <h5>Timings</h5>
+          <p>Mon – Sat: 6:00 AM – 9:00 PM<br/>Sunday: Closed</p>
+        </div>
+      </div>
+      <div class="contact-btns">
+        <a href="tel:+918797407497" class="contact-btn call"><i class="fas fa-phone"></i> Call Now</a>
+        <a href="https://wa.me/918797407497" class="contact-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="#" class="contact-btn visit"><i class="fas fa-map"></i> Visit Us</a>
+      </div>
+    </div>
+
+    <div class="map-box fade-in">
+      <div class="map-placeholder">
+        <i class="fas fa-map-marked-alt"></i>
+        <p>Lakshay Coaching Centre, Patna Bihar</p>
+        <a href="https://maps.google.com/?q=Patna+Bihar" target="_blank" style="color:var(--gold);font-size:13px;text-decoration:none;border:1px solid rgba(255,215,0,0.4);padding:8px 18px;border-radius:8px;margin-top:8px;">
+          <i class="fas fa-external-link-alt"></i> Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon">L</div>
+        <div class="logo-text">
+          <span class="main">Lakshay Coaching Centre</span>
+          <span class="sub">Science &amp; Commerce</span>
+        </div>
+      </a>
+      <p>Sapno Ko Sach Karo — Bihar ke students ka sabse trusted coaching centre. Expert faculty, proven results, aur affordable fees.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#home"><i class="fas fa-chevron-right" style="font-size:9px"></i> Home</a></li>
+        <li><a href="#courses"><i class="fas fa-chevron-right" style="font-size:9px"></i> Courses</a></li>
+        <li><a href="#faculty"><i class="fas fa-chevron-right" style="font-size:9px"></i> Faculty</a></li>
+        <li><a href="#results"><i class="fas fa-chevron-right" style="font-size:9px"></i> Results</a></li>
+        <li><a href="#admission"><i class="fas fa-chevron-right" style="font-size:9px"></i> Free Demo Class</a></li>
+        <li><a href="#contact"><i class="fas fa-chevron-right" style="font-size:9px"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-social">
+      <h5>Follow Us</h5>
+      <div class="social-icons">
+        <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+      <p style="margin-top:20px;font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">Hamare social media pe follow karo for daily tips, updates aur results!</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Lakshay Coaching Centre, Patna, Bihar. All Rights Reserved.</p>
+    <p style="margin-top:6px;">Designed &amp; Developed with ❤️ by <span>Raunak — NSIT Bihta</span></p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/918797407497" class="whatsapp-float" target="_blank" title="WhatsApp us">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // Mobile Menu
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileNav').classList.remove('open');
+  }
+
+  // Scroll Animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active Nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 90) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  // =============================================
+  // FORMSPREE SETUP (FREE — 5 min mein ho jaata hai):
+  // Step 1: formspree.io pe jaao
+  // Step 2: "Get Started Free" → apna email se signup
+  // Step 3: "+ New Form" → naam likho → Create
+  // Step 4: Jo ID mile (e.g. xpzvgkrb) neeche daalo
+  // =============================================
+  const FORMSPREE_ID = 'mbdqpgvq'; // <-- Yahan apna Formspree ID daalo
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    const name   = document.getElementById('fname').value.trim();
+    const phone  = document.getElementById('fphone').value.trim();
+    const cls    = document.getElementById('fclass').value;
+    const stream = document.getElementById('fstream').value;
+    const msg    = document.getElementById('fmsg').value.trim();
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '⏳ Bhej rahe hain...';
+    btn.disabled = true;
+    document.getElementById('errorMsg').style.display = 'none';
+
+    const waText =
+      '🎓 *NEW INQUIRY — Lakshay Coaching*\n\n' +
+      '👤 *Name:* ' + name + '\n' +
+      '📞 *Phone:* ' + phone + '\n' +
+      '📚 *Class:* ' + cls + '\n' +
+      '🔬 *Stream:* ' + stream + '\n' +
+      (msg ? '💬 *Msg:* ' + msg + '\n' : '') +
+      '\n⏰ ' + new Date().toLocaleString('en-IN');
+
+    const waURL = 'https://wa.me/918797407497?text=' + encodeURIComponent(waText);
+
+    try {
+      const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          'Student Name': name,
+          'Phone Number': phone,
+          'Class': cls,
+          'Stream': stream,
+          'Message': msg || '—',
+          '_subject': '🎓 New Inquiry — Lakshay Coaching Centre'
+        })
+      });
+
+      if (res.ok) {
+        document.getElementById('successMsg').style.display = 'block';
+        document.getElementById('inquiryForm').reset();
+        btn.textContent = '✅ Submitted!';
+        // WhatsApp bhi kholo — double notification
+        setTimeout(() => { window.open(waURL, '_blank'); }, 1200);
+        setTimeout(() => {
+          document.getElementById('successMsg').style.display = 'none';
+          btn.textContent = '📝 Book Free Demo Class';
+          btn.disabled = false;
+        }, 7000);
+      } else { throw new Error('failed'); }
+
+    } catch (err) {
+      // Formspree ID nahi lagaya toh WhatsApp se kaam chalao
+      document.getElementById('errorMsg').style.display = 'block';
+      setTimeout(() => { window.open(waURL, '_blank'); }, 600);
+      btn.textContent = '📝 Book Free Demo Class';
+      btn.disabled = false;
+    }
+  }
+
+  // Counter Animation
+  function animateCounter(el, target, suffix) {
+    let count = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      count += step;
+      if (count >= target) { count = target; clearInterval(timer); }
+      el.textContent = Math.floor(count) + suffix;
+    }, 30);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCounter(document.querySelectorAll('.stat-number')[0], 500, '+');
+      animateCounter(document.querySelectorAll('.stat-number')[1], 10, '+');
+      animateCounter(document.querySelectorAll('.stat-number')[2], 95, '%');
+      animateCounter(document.querySelectorAll('.stat-number')[3], 8, '+');
+      statsObserver.disconnect();
+    }
+  }, { threshold: 0.5 });
+
+  const statsBar = document.querySelector('.stats-bar');
+  if (statsBar) statsObserver.observe(statsBar);
+</script>
+</body>
+</html>
